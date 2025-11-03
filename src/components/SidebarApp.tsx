@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -17,12 +18,12 @@ import { ListCheck, CalendarDays, CalendarArrowDown, CalendarClock, MenuSquare }
 const tabs = [
     {
         title: "Task list",
-        url: "#",
+        url: "/",
         icon: ListCheck,
     },
     {
         title: "Calendar",
-        url: "#",
+        url: "/calendar",
         icon: CalendarDays,
     },
     {
@@ -39,6 +40,7 @@ const tabs = [
 
 export function SidebarApp() {
     const { state } = useSidebar();
+
     return(
         <Sidebar>
             <SidebarHeader>
@@ -58,10 +60,10 @@ export function SidebarApp() {
                             {tabs.map((item) => (
                                 <SidebarMenuItem key={item.title}>
                                 <SidebarMenuButton asChild>
-                                    <a href={item.url}>
-                                    <item.icon />
-                                    <span>{item.title}</span>
-                                    </a>
+                                    <Link to={item.url}>
+                                        <item.icon />
+                                        <span>{item.title}</span>
+                                    </Link>
                                 </SidebarMenuButton>
                                 </SidebarMenuItem>
                             ))}
