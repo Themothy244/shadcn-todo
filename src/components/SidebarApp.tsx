@@ -12,8 +12,7 @@ import {
   SidebarMenuButton,
   useSidebar
 } from "@/components/ui/sidebar"
-
-import { ListCheck, CalendarDays, CalendarArrowDown, CalendarClock, MenuSquare } from "lucide-react"
+import { ListCheck, CalendarDays, CalendarArrowDown, CalendarClock, MenuSquare} from "lucide-react"
 
 const tabs = [
     {
@@ -59,12 +58,12 @@ export function SidebarApp() {
                         <SidebarMenu>
                             {tabs.map((item) => (
                                 <SidebarMenuItem key={item.title}>
-                                <SidebarMenuButton asChild>
-                                    <Link to={item.url}>
-                                        <item.icon />
-                                        <span>{item.title}</span>
-                                    </Link>
-                                </SidebarMenuButton>
+                                    <SidebarMenuButton asChild>
+                                        <Link to={item.url}>
+                                            <item.icon />
+                                            <span>{item.title}</span>
+                                        </Link>
+                                    </SidebarMenuButton>
                                 </SidebarMenuItem>
                             ))}
                         </SidebarMenu>
