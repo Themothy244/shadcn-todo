@@ -6,21 +6,21 @@ export function useTaskManager() {
     const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", []);
 
     //CRUD operations
-    const addTaskList = (listName: string) => {
+    const addTaskList = (listName: string, tag?: string) => {
         const newList: TaskList = {
             id: crypto.randomUUID(),
             listName,
             createdAt: new Date().toString(),
+            tag,
         };
         setTaskLists((prev) => [...prev, newList]);
     };
 
-    const addTask = (taskName: string, listId: string, dueDate?: string, tag?: string) => {
+    const addTask = (taskName: string, listId: string, dueDate?: string) => {
         const newTask: Task = {
             id: crypto.randomUUID(),
             taskName,
             dueDate,
-            tag,
             completed: false,
             listId,
             createdAt: new Date().toString(),
