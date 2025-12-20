@@ -45,10 +45,8 @@ export function SidebarApp() {
             <SidebarHeader>
                 <div className="w-full p-2 h-14 border-b-2 flex items-center">
                     <MenuSquare className="h-5 w-5 text-primary" />
-
-                    {state === "expanded" && (
-                    <h1 className="mx-2 text-2xl font-bold">Menu</h1>
-                    )}
+                    
+                    <h1 className={`mx-2 text-2xl font-bold block ${state === "expanded" ?  "md:block" : "md:hidden"}`}>Menu</h1>
                 </div>
             </SidebarHeader>
             <SidebarContent>
