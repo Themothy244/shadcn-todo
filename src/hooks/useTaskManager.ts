@@ -1,3 +1,4 @@
+import { nanoid } from 'nanoid';
 import { useLocalStorage } from "./useLocalStorage";
 import type { Task, TaskList } from "@/types";
 
@@ -8,7 +9,7 @@ export function useTaskManager() {
     //CRUD operations
     const addTaskList = (listName: string, tag?: string) => {
         const newList: TaskList = {
-            id: crypto.randomUUID(),
+            id: nanoid(),
             listName,
             createdAt: new Date().toString(),
             tag,
@@ -18,7 +19,7 @@ export function useTaskManager() {
 
     const addTask = (taskName: string, listId: string, dueDate?: string) => {
         const newTask: Task = {
-            id: crypto.randomUUID(),
+            id: nanoid(),
             taskName,
             dueDate,
             completed: false,
