@@ -46,6 +46,14 @@ export function useTaskManager() {
         setTasks((prev) => prev.filter((t) => t.listId !== listId))
     }
 
+    const updateTaskListName = (listId: string, listName: string) => {
+        setTaskLists((prev) =>
+            prev.map((list) =>
+            list.id === listId ? { ...list, listName } : list
+            )
+        )
+    }
+
     return{
         taskLists,
         tasks,
@@ -54,5 +62,6 @@ export function useTaskManager() {
         toggleTask,
         deleteTask,
         deleteList,
+        updateTaskListName,
     };
 }
