@@ -24,7 +24,7 @@ export function CreateListDialog({onCreate}: CreateListDialogProps){
     return(
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <div className="rounded-full w-fit py-5 px-6 bg-black text-white cursor-pointer flex items-center justify-center space-x-1">
+                <div className="rounded-full w-fit py-5 px-6 bg-neutral-950 hover:bg-neutral-800 text-white border border-border cursor-pointer flex items-center justify-center space-x-1">
                     <Plus className="h-6 w-6" />
                     <h1>Create list</h1>
                 </div>
