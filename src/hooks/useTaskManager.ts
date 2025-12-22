@@ -54,6 +54,15 @@ export function useTaskManager() {
         )
     }
 
+    const updateTaskName = (taskId: string, taskName: string) => {
+        setTasks((prev) =>
+            prev.map((task) =>
+            task.id === taskId ? { ...task, taskName } : task
+            )
+        )
+    }
+
+
     return{
         taskLists,
         tasks,
@@ -63,5 +72,6 @@ export function useTaskManager() {
         deleteTask,
         deleteList,
         updateTaskListName,
+        updateTaskName,
     };
 }

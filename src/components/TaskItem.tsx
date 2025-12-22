@@ -4,14 +4,18 @@ import { Checkbox } from "./ui/checkbox";
 import { Label } from "./ui/label";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { X } from "lucide-react";
+import { useRef } from "react";
 
 interface TaskItemProps{
     task: Task;
     onToggle: (id: string) => void;
     onDelete: (id: string) => void;
+    onUpdateTaskName: (listId: string, name: string) => void
 }
 
-export function TaskItem({ task, onToggle, onDelete}: TaskItemProps ) {
+export function TaskItem({ task, onToggle, onDelete, onUpdateTaskName}: TaskItemProps ) {
+    const taskRef = useRef<HTMLHeadingElement>(null);
+
     return(
         <div className="">
             <div className="flex justify-between items-center">
@@ -19,7 +23,17 @@ export function TaskItem({ task, onToggle, onDelete}: TaskItemProps ) {
                     <Checkbox id={task.id} checked={task.completed} onCheckedChange={() => onToggle(task.id)} />
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <Label htmlFor={task.id} className={`truncate block min-w-0 ${task.completed ? "line-through text-gray-500" : ""}`}>{task.taskName}</Label>
+                            <div ref={taskRef}
+                                contentEditable
+                                suppressContentEditableWarning
+                                onBlur={() => {
+                                    const newName = taskRef.current?.textContent?.trim()
+                                    if (newName && newName !== task.taskName) {
+                                        onUpdateTaskName(task.id, newName)
+                                    }
+                                }}>
+                                <Label className={`truncate block min-w-0 cursor-auto ${task.completed ? "line-through text-gray-500" : ""}`}>{task.taskName}</Label>
+                            </div>
                         </TooltipTrigger>
                         <TooltipContent side="top">
                             {task.taskName}

@@ -12,6 +12,7 @@ export default function TaskPage(){
         deleteTask,
         deleteList,
         updateTaskListName,
+        updateTaskName
     } = useTaskManager();
 
     return(
@@ -30,6 +31,7 @@ export default function TaskPage(){
                 onDeleteTask = {deleteTask}
                 onDeleteList = {deleteList}
                 onUpdateListName={updateTaskListName}
+                onUpdateTaskName={updateTaskName}
               />
               </div>
             ))}
