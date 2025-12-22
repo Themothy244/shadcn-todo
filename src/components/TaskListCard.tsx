@@ -16,6 +16,7 @@ interface TaskListCardProps{
     onDeleteList: (listId: string) => void;
     onUpdateListName: (listId: string, name: string) => void
     onUpdateTaskName: (listId: string, name: string) => void
+    onUpdateTaskDueDate: (taskId: string, dueDate?: string) => void
 }
 
 export function TaskListCard({
@@ -29,6 +30,7 @@ export function TaskListCard({
     onDeleteList,
     onUpdateListName,
     onUpdateTaskName,
+    onUpdateTaskDueDate,
 }: TaskListCardProps){
     const taskInList = tasks.filter((task) => task.listId === listId);
     const titleRef = useRef<HTMLHeadingElement>(null)
@@ -58,7 +60,7 @@ export function TaskListCard({
             <CardContent>
                 <div>
                     {taskInList.filter((task) => task.completed === false).map((task) => (
-                        <TaskItem key={task.id} task={task} onToggle={onToggleTask} onDelete={onDeleteTask} onUpdateTaskName={onUpdateTaskName}/>
+                        <TaskItem key={task.id} task={task} onToggle={onToggleTask} onDelete={onDeleteTask} onUpdateTaskName={onUpdateTaskName} onUpdateTaskDueDate={onUpdateTaskDueDate}/>
                     ))}
                 </div>
             </CardContent>
@@ -71,7 +73,7 @@ export function TaskListCard({
                 <CardFooter>
                     <div id="completed" className="w-full">
                         {taskInList.filter((task) => task.completed === true).map((task) => (
-                            <TaskItem key={task.id} task={task} onToggle={onToggleTask} onDelete={onDeleteTask} onUpdateTaskName={onUpdateTaskName}/>
+                            <TaskItem key={task.id} task={task} onToggle={onToggleTask} onDelete={onDeleteTask} onUpdateTaskName={onUpdateTaskName} onUpdateTaskDueDate={onUpdateTaskDueDate}/>
                         ))}
                     </div>
                 </CardFooter> 

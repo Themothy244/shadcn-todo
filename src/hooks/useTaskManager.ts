@@ -62,6 +62,13 @@ export function useTaskManager() {
         )
     }
 
+    const updateTaskDueDate = (taskId: string, dueDate?: string) => {
+        setTasks((prev) =>
+            prev.map((task) =>
+            task.id === taskId ? { ...task, dueDate } : task
+            )
+        )
+    }
 
     return{
         taskLists,
@@ -73,5 +80,6 @@ export function useTaskManager() {
         deleteList,
         updateTaskListName,
         updateTaskName,
+        updateTaskDueDate,
     };
 }
