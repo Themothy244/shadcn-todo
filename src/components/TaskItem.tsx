@@ -24,7 +24,7 @@ export function TaskItem({ task, onToggle, onDelete, onUpdateTaskName, onUpdateT
         <div>
             <div className="flex justify-between items-center">
                 <div className="flex items-center space-x-2 min-w-0">
-                    <Checkbox id={task.id} checked={task.completed} onCheckedChange={() => onToggle(task.id)} />
+                    <Checkbox id={task.id} className="cursor-pointer" checked={task.completed} onCheckedChange={() => onToggle(task.id)} />
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <div ref={taskRef}
