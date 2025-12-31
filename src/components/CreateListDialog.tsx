@@ -3,6 +3,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Plus } from "lucide-react";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "./ui/select";
+import { useTaskManager } from "@/hooks/useTaskManager";
 
 interface CreateListDialogProps{
     onCreate: (listName: string, tag?: string ) => void
@@ -12,6 +14,7 @@ export function CreateListDialog({onCreate}: CreateListDialogProps){
     const [open, setOpen] = useState(false);
     const [listName, setListName] = useState("");
     const [tag, setTag] = useState("");
+    const { tags } = useTaskManager();
 
     const handleCreate = () => {
         if(!listName.trim()) return;
@@ -38,7 +41,20 @@ export function CreateListDialog({onCreate}: CreateListDialogProps){
                     value={listName}
                     onChange={(e) => setListName(e.target.value)}
                 />
-                <Input placeholder="Tag (optional)" value={tag} onChange={(e) => setTag(e.target.value)} />
+
+                <Select value={tag} onValueChange={setTag}>
+                    <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select a Tag"/>
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectLabel>Tags</SelectLabel>
+                            {tags.map((tag) =>
+                                <SelectItem value={tag.tagName}>{tag.tagName}</SelectItem>
+                            )}
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
                 <Button onClick={handleCreate}>Create</Button>
             </DialogContent>
         </Dialog>
