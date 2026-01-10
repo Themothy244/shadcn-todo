@@ -1,11 +1,12 @@
 import { CreateListDialog } from "@/components/CreateListDialog";
 import { TaskListCard } from "@/components/TaskListCard";
-import { useTaskManager } from "@/hooks/useTaskManager";
+import { useTaskManagerContext } from "@/context/TaskManagerContext";
 
 export default function TaskPage(){
     const {
         taskLists,
         tasks,
+        tags,
         addTaskList,
         addTask,
         toggleTask,
@@ -14,7 +15,10 @@ export default function TaskPage(){
         updateTaskListName,
         updateTaskName,
         updateTaskDueDate,
-    } = useTaskManager();
+        updateTaskListTag,
+    } = useTaskManagerContext();
+
+    const getTagName = (tagId?: string) => tags.find(t => t.id === tagId)?.tagName
 
     return(
         <>
@@ -25,7 +29,9 @@ export default function TaskPage(){
                 key = {list.id}
                 listId = {list.id}
                 listName = {list.listName}
-                tag = {list.tag}
+                tagId = {list.tagId}
+                tagName = {getTagName(list.tagId)}
+                tags={tags}
                 tasks = {tasks}
                 onAddTask = {addTask}
                 onToggleTask = {toggleTask}
@@ -33,6 +39,7 @@ export default function TaskPage(){
                 onDeleteList = {deleteList}
                 onUpdateListName={updateTaskListName}
                 onUpdateTaskName={updateTaskName}
+                onEditTag={updateTaskListTag}
                 onUpdateTaskDueDate={updateTaskDueDate}
               />
               </div>

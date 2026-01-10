@@ -1,4 +1,4 @@
-import type { Task } from "@/types";
+import type { Task, Tags } from "@/types";
 import { TaskItem } from "./TaskItem";
 import { Card, CardContent, CardTitle, CardFooter, CardHeader } from "./ui/card";
 import { TaskMenuDropdown } from "./TaskMenuDropdown";
@@ -8,12 +8,15 @@ import { useRef } from "react";
 interface TaskListCardProps{
     listId: string;
     listName: string;
-    tag?: string;
+    tagId?: string;
+    tagName?: string
+    tags: Tags[]
     tasks: Task[];
     onAddTask: (taskName: string, listId: string, dueDate?: string) => void;
     onToggleTask: (taskId: string) => void;
     onDeleteTask: (taskId: string) => void;
     onDeleteList: (listId: string) => void;
+    onEditTag: (listId: string,  tag?: string) => void;
     onUpdateListName: (listId: string, name: string) => void
     onUpdateTaskName: (listId: string, name: string) => void
     onUpdateTaskDueDate: (taskId: string, dueDate?: string) => void
@@ -22,12 +25,15 @@ interface TaskListCardProps{
 export function TaskListCard({
     listId,
     listName,
-    tag,
+    tagId,
+    tagName,
+    tags,
     tasks,
     onAddTask,
     onToggleTask,
     onDeleteTask,
     onDeleteList,
+    onEditTag,
     onUpdateListName,
     onUpdateTaskName,
     onUpdateTaskDueDate,
@@ -50,11 +56,11 @@ export function TaskListCard({
                             }
                         }}>{listName}
                     </CardTitle>
-                    {tag && <span className="text-xs bg-gray-200 px-2 py-0.5 h-fit rounded dark:text-black">{tag}</span>}
+                    {tagName && <span className="text-xs bg-gray-200 px-2 py-0.5 h-fit rounded dark:text-black">{tagName}</span>}
                 </div>
-                <TaskMenuDropdown listId={listId} onDeleteList={onDeleteList} onAddTask={onAddTask}/>
+                <TaskMenuDropdown listId={listId} tags={tags} tagId={tagId} onDeleteList={onDeleteList} onEditTag={onEditTag} onAddTask={onAddTask}/>
             </CardHeader>
-            <div className="px-6">
+            <div className="px-6">  
                 <Separator />
             </div>
             <CardContent>

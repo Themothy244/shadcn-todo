@@ -8,12 +8,12 @@ export function useTaskManager() {
     const [tags, setTags] = useLocalStorage<Tags[]>("tags", []);
 
     //TASK LIST CRUD
-    const addTaskList = (listName: string, tag?: string) => {
+    const addTaskList = (listName: string, tagId?: string) => {
         const newList: TaskList = {
             id: nanoid(),
             listName,
             createdAt: new Date().toString(),
-            tag,
+            tagId,
         };
         setTaskLists((prev) => [...prev, newList]);
     };
@@ -27,6 +27,14 @@ export function useTaskManager() {
         setTaskLists((prev) =>
             prev.map((list) =>
             list.id === listId ? { ...list, listName } : list
+            )
+        )
+    }
+
+    const updateTaskListTag = (listId: string, tagId?: string) => {
+        setTaskLists((prev) =>
+            prev.map((list) =>
+            list.id === listId ? { ...list, tagId } : list
             )
         )
     }
@@ -86,10 +94,10 @@ export function useTaskManager() {
         setTags((prev) => prev.filter((t) => t.id !== tagId))
     }
 
-    const updateTagName = (tagId: string, tagName: string) => {
-        setTags((prev) =>
-            prev.map((tags) =>
-            tags.id === tagId ? { ...tags, tagName } : tags
+    const updateTagName = (tagId: string, newTagName: string) => {
+        setTags(prev =>
+            prev.map(tag =>
+            tag.id === tagId ? { ...tag, tagName: newTagName } : tag
             )
         )
     }
@@ -101,6 +109,7 @@ export function useTaskManager() {
         addTaskList,
         deleteList,
         updateTaskListName,
+        updateTaskListTag,
         addTask,
         toggleTask,
         deleteTask,
