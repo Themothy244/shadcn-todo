@@ -11,7 +11,7 @@ export type TaskList = {
     id: string
     listName: string
     createdAt: string
-    tag?: string
+    tagId?: string
 }
 
 export type Tags = {
