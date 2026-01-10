@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { useTaskManager } from "@/hooks/useTaskManager";
+import { useTaskManagerContext } from "@/context/TaskManagerContext";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, useSidebar} from "./ui/sidebar";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction} from "./ui/alert-dialog";
 import { ListCheck, CalendarDays, CalendarArrowDown, CalendarClock, MenuSquare, Tag, Plus, Trash2} from "lucide-react";
@@ -17,7 +17,7 @@ const tabs = [
 
 export function SidebarApp() {
     const { state } = useSidebar();
-    const { tags, addTag, deleteTag, updateTagName } = useTaskManager();
+    const { tags, addTag, deleteTag, updateTagName } = useTaskManagerContext();
     const [open, setOpen] = useState(false);
     const [tagName, setTagName] = useState("");
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
