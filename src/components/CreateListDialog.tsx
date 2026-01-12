@@ -4,17 +4,17 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Plus } from "lucide-react";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "./ui/select";
-import { useTaskManager } from "@/hooks/useTaskManager";
+import type { Tags } from "@/types";
 
 interface CreateListDialogProps{
+    tags: Tags[]
     onCreate: (listName: string, tag?: string ) => void
 }
 
-export function CreateListDialog({onCreate}: CreateListDialogProps){
+export function CreateListDialog({tags, onCreate}: CreateListDialogProps){
     const [open, setOpen] = useState(false);
     const [listName, setListName] = useState("");
     const [tag, setTag] = useState("");
-    const { tags } = useTaskManager();
 
     const handleCreate = () => {
         if(!listName.trim()) return;

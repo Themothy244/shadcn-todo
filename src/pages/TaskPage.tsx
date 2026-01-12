@@ -46,7 +46,7 @@ export default function TaskPage(){
             ))}
           </div>
           <div className="fixed right-6 bottom-8">
-            <CreateListDialog onCreate={addTaskList} />
+            <CreateListDialog tags={tags} onCreate={addTaskList} />
           </div>
         </>
     );
