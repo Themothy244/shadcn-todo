@@ -14,13 +14,13 @@ interface CreateListDialogProps{
 export function CreateListDialog({tags, onCreate}: CreateListDialogProps){
     const [open, setOpen] = useState(false);
     const [listName, setListName] = useState("");
-    const [tag, setTag] = useState("");
+    const [tagId, setTagId] = useState<string | undefined>(undefined);
 
     const handleCreate = () => {
         if(!listName.trim()) return;
-        onCreate(listName.trim(), tag.trim() || undefined);
+        onCreate(listName.trim(), tagId);
         setListName("");
-        setTag("");
+        setTagId("");
         setOpen(false);
     };
 
@@ -42,7 +42,7 @@ export function CreateListDialog({tags, onCreate}: CreateListDialogProps){
                     onChange={(e) => setListName(e.target.value)}
                 />
 
-                <Select value={tag} onValueChange={setTag}>
+                <Select value={tagId} onValueChange={setTagId}>
                     <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select a Tag"/>
                     </SelectTrigger>
@@ -50,7 +50,7 @@ export function CreateListDialog({tags, onCreate}: CreateListDialogProps){
                         <SelectGroup>
                             <SelectLabel>Tags</SelectLabel>
                             {tags.map((tag) =>
-                                <SelectItem value={tag.tagName}>{tag.tagName}</SelectItem>
+                                <SelectItem key={tag.id} value={tag.id}>{tag.tagName}</SelectItem>
                             )}
                         </SelectGroup>
                     </SelectContent>
