@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import StickyBanner from './components/StickyBanner'
 import { SidebarProvider } from "@/components/ui/sidebar"
-import { SidebarApp } from './components/SidebarApp'
+import { SidebarApp } from './pages/SidebarApp'
 import TaskPage from './pages/TaskPage';
 import CalendarPage from './pages/CalendarPage';
 

@@ -1,12 +1,16 @@
+// Changes Made
+// - Created "SidebarHeaderComponent.tsx" file to house the sidebar header component
+
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useTaskManagerContext } from "@/context/TaskManagerContext";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, useSidebar} from "./ui/sidebar";
-import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction} from "./ui/alert-dialog";
-import { ListCheck, CalendarDays, CalendarArrowDown, CalendarClock, MenuSquare, Tag, Plus, Trash2} from "lucide-react";
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
-import { Input } from "./ui/input";
-import { Button } from "./ui/button";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton} from "../components/ui/sidebar";
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction} from "../components/ui/alert-dialog";
+import { ListCheck, CalendarDays, CalendarArrowDown, CalendarClock, Tag, Plus, Trash2} from "lucide-react";
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from "../components/ui/dialog";
+import { Input } from "../components/ui/input";
+import { Button } from "../components/ui/button";
+import SidebarHeaderComponent from "@/components/sidebar/SidebarHeaderComponent";
 
 const tabs = [
     { title: "Task list", url: "/", icon: ListCheck, },
@@ -16,7 +20,6 @@ const tabs = [
 ]
 
 export function SidebarApp() {
-    const { state } = useSidebar();
     const { tags, addTag, deleteTag, updateTagName } = useTaskManagerContext();
     const [open, setOpen] = useState(false);
     const [tagName, setTagName] = useState("");
@@ -47,13 +50,7 @@ export function SidebarApp() {
     return(
     <>
         <Sidebar>
-            <SidebarHeader>
-                <div className="w-full p-2 h-14 border-b-2 flex items-center">
-                    <MenuSquare className="h-5 w-5 text-primary" />
-                    
-                    <h1 className={`mx-2 text-2xl font-bold block ${state === "expanded" ?  "md:block" : "md:hidden"}`}>Menu</h1>
-                </div>
-            </SidebarHeader>
+            <SidebarHeaderComponent />
             <SidebarContent>
                 <SidebarGroup>
                     <SidebarGroupLabel>Tabs</SidebarGroupLabel>
