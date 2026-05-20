@@ -1,3 +1,6 @@
+// Changes Made
+// - Migrated "TaskMenuDropdownProps" into TaskTypes.ts file
+
 import { MoreHorizontal } from "lucide-react";
 import { Button } from "./ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger,  } from "./ui/dropdown-menu";
@@ -6,16 +9,7 @@ import { CreateTaskDialog } from "./CreateTaskDialog";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "./ui/select";
-import type { Tags } from "@/types";
-
-interface TaskMenuDropdownProps {
-    listId: string
-    tags: Tags[]
-    tagId?: string
-    onDeleteList: (id: string) => void
-    onEditTag: (listId: string, tag?: string) => void
-    onAddTask: (listId: string, taskName: string) => void
-}
+import type{ TaskMenuDropdownProps } from "@/types/TaskTypes";
 
 export function TaskMenuDropdown({listId, tags, tagId, onDeleteList, onEditTag, onAddTask}: TaskMenuDropdownProps){
     const [showCreateTaskDialog, setShowCreateTaskDialog] = useState(false);

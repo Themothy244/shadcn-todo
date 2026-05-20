@@ -1,14 +1,11 @@
+// Changes Made
+// - Migrated "CreateTaskDialogProps" into TaskTypes.ts file
+
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-
-interface CreateTaskDialogProps{
-    listId: string;
-    onCreate: (taskName: string, listId: string, dueDate?: string,) => void
-    open?: boolean;
-    onOpenChange?: (open: boolean) => void
-}
+import type { CreateTaskDialogProps } from "@/types/TaskTypes";
 
 export function CreateTaskDialog({ listId, onCreate, open, onOpenChange }: CreateTaskDialogProps) {
     const [taskName, setTaskName] = useState("");

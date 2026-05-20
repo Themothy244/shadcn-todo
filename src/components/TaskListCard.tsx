@@ -1,26 +1,12 @@
-import type { Task, Tags } from "@/types";
+// Changes Made
+// - Migrated "TaskListCardProps" into TaskTypes.ts file
+
 import { TaskItem } from "./TaskItem";
+import type { TaskListCardProps } from "@/types/TaskTypes";
 import { Card, CardContent, CardTitle, CardFooter, CardHeader } from "./ui/card";
 import { TaskMenuDropdown } from "./TaskMenuDropdown";
 import { Separator } from "./ui/separator";
 import { useRef } from "react";
-
-interface TaskListCardProps{
-    listId: string;
-    listName: string;
-    tagId?: string;
-    tagName?: string
-    tags: Tags[]
-    tasks: Task[];
-    onAddTask: (taskName: string, listId: string, dueDate?: string) => void;
-    onToggleTask: (taskId: string) => void;
-    onDeleteTask: (taskId: string) => void;
-    onDeleteList: (listId: string) => void;
-    onEditTag: (listId: string,  tag?: string) => void;
-    onUpdateListName: (listId: string, name: string) => void
-    onUpdateTaskName: (listId: string, name: string) => void
-    onUpdateTaskDueDate: (taskId: string, dueDate?: string) => void
-}
 
 export function TaskListCard({
     listId,

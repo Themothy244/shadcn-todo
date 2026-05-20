@@ -1,15 +1,13 @@
+// Changes Made
+// - Migrated "CreateListdialogProps" into ListTypes.ts file
+
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Plus } from "lucide-react";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "./ui/select";
-import type { Tags } from "@/types";
-
-interface CreateListDialogProps{
-    tags: Tags[]
-    onCreate: (listName: string, tag?: string ) => void
-}
+import type { CreateListDialogProps } from "@/types/ListTypes";
 
 export function CreateListDialog({tags, onCreate}: CreateListDialogProps){
     const [open, setOpen] = useState(false);

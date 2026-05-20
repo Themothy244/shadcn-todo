@@ -1,4 +1,6 @@
-import type { Task } from "@/types";
+// Changes Made
+// - Migrated "TaskItemProps" into TaskTypes.ts file
+
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
 import { Label } from "./ui/label";
@@ -8,14 +10,7 @@ import { useRef } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover"
 import { Calendar } from "./ui/calendar"
 import { CalendarIcon } from "lucide-react"
-
-interface TaskItemProps{
-    task: Task;
-    onToggle: (id: string) => void;
-    onDelete: (id: string) => void;
-    onUpdateTaskName: (listId: string, name: string) => void
-    onUpdateTaskDueDate: (taskId: string, dueDate?: string) => void
-}
+import type { TaskItemProps } from "@/types/TaskTypes";
 
 export function TaskItem({ task, onToggle, onDelete, onUpdateTaskName, onUpdateTaskDueDate}: TaskItemProps ) {
     const taskRef = useRef<HTMLHeadingElement>(null);
