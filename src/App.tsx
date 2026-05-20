@@ -1,4 +1,3 @@
-import './App.css'
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import StickyBanner from './components/StickyBanner'
 import { SidebarProvider } from "@/components/ui/sidebar"

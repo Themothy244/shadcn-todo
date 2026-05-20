@@ -38,4 +38,4 @@ A **responsive Todo List application** built with **React**, **TypeScript**, and
 ---
 
 ## Screenshots
-![Screeenshot](./webScreenshots/Screenshot1.png)
+![Screeenshot](./public/screenshots/Screenshot1.png)
